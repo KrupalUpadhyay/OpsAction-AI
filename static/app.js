@@ -1,9 +1,10 @@
 async function upload() {
   const file = document.getElementById("fileInput").files[0];
   if (!file) return alert("Please select a PDF");
+  if (!file.name.toLowerCase().endsWith(".pdf")) return alert("Please select a PDF file");
 
   const loading = document.getElementById("loading");
-  const analyzeBtn = event.target;
+  const analyzeBtn = document.getElementById("analyzeButton");
 
   loading.classList.remove("hidden");
   analyzeBtn.disabled = true;
@@ -21,6 +22,7 @@ async function upload() {
     });
 
     const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Failed to analyze report");
 
     renderAnalysis(data);
 
@@ -28,7 +30,7 @@ async function upload() {
     document.getElementById("chatSection").classList.remove("hidden");
 
   } catch (e) {
-    alert("Failed to analyze report");
+    alert(e.message || "Failed to analyze report");
   } finally {
     loading.classList.add("hidden");
     analyzeBtn.disabled = false;
@@ -53,12 +55,16 @@ async function ask() {
   addMessage(question, "user");
   qInput.value = "";
 
-  const res = await fetch(`/ask?question=${encodeURIComponent(question)}`, {
-    method: "POST"
-  });
-
-  const data = await res.json();
-  addMessage(data.answer, "ai");
+  try {
+    const res = await fetch(`/ask?question=${encodeURIComponent(question)}`, {
+      method: "POST"
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Failed to answer question");
+    addMessage(data.answer, "ai");
+  } catch (e) {
+    addMessage(e.message || "Failed to answer question", "ai");
+  }
 }
 
 function addMessage(text, sender) {

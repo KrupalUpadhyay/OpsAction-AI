@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Report AI</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -11,8 +13,8 @@
 
   <!-- Upload -->
   <div class="card">
-    <input type="file" id="fileInput">
-    <button onclick="upload()">Analyze Report</button>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf">
+    <button id="analyzeButton" onclick="upload()">Analyze Report</button>
     <p id="loading" class="loading hidden">⏳ Analyzing report… please wait</p>
   </div>
 
