@@ -27,7 +27,7 @@
 ## Watch the walkthrough
 
 <div align="center">
-  <a href="docs/assets/opsaction-demo.mp4">
+  <a href="https://mega.nz/file/y0xi2agY#X0TTrtTwBfCuPgoBVqL627C9CaSnsgSDMx3qxg_2a4Y">
     <img src="docs/assets/demo-video-preview.png" alt="Play the recorded OpsAction AI product walkthrough" width="86%">
   </a>
   <br />
