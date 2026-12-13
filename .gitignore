@@ -1,0 +1,37 @@
+# Python environments, bytecode, and test caches
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets and environment files
+.env
+.env.*
+!**/.env.example
+
+# Local tenant data, analytics files, and investigation checkpoints
+backend/data/
+data/
+.deploy/
+supabase/.temp/
+
+# Local coding-agent hooks, not project workflows
+.github/modernize/
+
+# Frontend dependencies and generated build output
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# General build output and editor/OS files
+dist/
+build/
+.DS_Store
+Thumbs.db
+guide.md
